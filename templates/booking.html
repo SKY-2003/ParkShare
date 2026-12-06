@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Parking - ParkShare</title>
+    <link rel="stylesheet" href="/static/static.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h1>ParkShare</h1>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/parking-page">Find Parking</a>
+            <a href="/provider">List Your Space</a>
+        </div>
+    </nav>
+</header>
+
+<main class="booking-page">
+    <div class="booking-card">
+
+        <span class="section-tag">PARKSHARE BOOKING</span>
+
+        <h2>Book Your Parking Space</h2>
+        <p>Enter your parking schedule to continue.</p>
+        {% if message %}
+            <div class="booking-message {{ message_type }}">
+                {{ message }}
+            </div>
+        {% if message_type == "success" %}
+            <div class="booking-confirmation">
+
+                <h3>Booking Confirmation</h3>
+
+                <p><strong>Booking ID:</strong> {{ booking_id }}</p>
+                <p><strong>Location:</strong> {{ parking.location }}</p>
+                <p><strong>Booking Date:</strong> {{ booking_date }}</p>
+                <p><strong>Start Time:</strong> {{ start_time }}</p>
+                <p><strong>End Time:</strong> {{ end_time }}</p>
+                <p><strong>Total Amount:</strong> ₹{{ amount }}</p>
+                <p><strong>Status:</strong> {{ status }}</p>
+
+            </div>
+        {% endif %}
+
+            {% if message_type == "success" %}
+                <a href="/my-bookings" class="view-bookings-btn">
+                    View My Bookings
+                </a>
+            {% endif %}
+        {% endif %}
+
+        <form action="/booking" method="post">
+
+            <input type="hidden" name="parking_id"
+                   value="{{ parking.parking_id }}">
+
+            <label>Parking Location</label>
+            <input type="text" value="{{ parking.location }}" readonly>
+
+            <label>Vehicle Type</label>
+            <input type="text" value="{{ parking.vehicle_type }}" readonly>
+
+            <label>Parking Price</label>
+            <input type="text" value="₹{{ parking.price }}" readonly>
+
+            <label>Booking Date</label>
+            <input type="date" name="booking_date" required>
+
+           <label>Start Time</label>
+           <input type="text"
+                name="start_time"
+                placeholder="Example: 09:30 AM"
+                pattern="(0[1-9]|1[0-2]):[0-5][0-9] (AM|PM)"
+                required>
+
+            <label>End Time</label>
+            <input type="text"
+                name="end_time"
+                placeholder="Example: 05:30 PM"
+                pattern="(0[1-9]|1[0-2]):[0-5][0-9] (AM|PM)"
+                required>
+
+            <button type="submit">Continue Booking</button>
+
+        </form>
+
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 ParkShare. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

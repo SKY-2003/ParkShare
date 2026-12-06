@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Parking - ParkShare</title>
+    <link rel="stylesheet" href="/static/static.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h1>ParkShare</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/parking-page">Find Parking</a>
+                <a href="/provider">List Your Space</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="parking-page">
+
+    <div class="parking-heading">
+        <span class="section-tag">PARKSHARE MARKETPLACE</span>
+
+        <h2>Find Your Perfect Parking Space</h2>
+
+        <p>
+            Explore available parking spaces and choose
+            the right location for your vehicle.
+        </p>
+
+<form action="/search-parking" method="get" class="search-form">
+
+    <input
+        type="text"
+        name="location"
+        placeholder="Enter location, e.g. Gachibowli"
+        value="{{ location or '' }}"
+    >
+
+    <select name="vehicle_type">
+        <option value="">All Vehicles</option>
+
+        <option value="Bike"
+            {% if vehicle_type == "Bike" %}selected{% endif %}>
+            Bike
+        </option>
+
+        <option value="Car"
+            {% if vehicle_type == "Car" %}selected{% endif %}>
+            Car
+        </option>
+
+        <option value="Both"
+            {% if vehicle_type == "Both" %}selected{% endif %}>
+            Both
+        </option>
+    </select>
+
+    <button type="submit">Search Parking</button>
+
+</form>
+        <a href="/provider" class="btn">
+            + List Your Parking
+        </a>
+    </div>
+
+
+
+<div class="parking-container">
+
+    {% for parking in parking_spaces %}
+
+    <div class="feature-card">
+        <h3>{{ parking.location }}</h3>
+
+        <p><strong>Parking ID:</strong> {{ parking.parking_id }}</p>
+
+        <p><strong>Vehicle:</strong> {{ parking.vehicle_type }}</p>
+
+        <p><strong>Price:</strong> ₹{{ parking.price }}</p>
+
+        <p>{{ parking.description }}</p>
+        <a href="/parking-details/{{ parking.parking_id }}" class="details-btn">
+    View Details
+</a>
+
+    </div>
+
+    {% else %}
+
+    <p>No parking spaces available right now.</p>
+
+    {% endfor %}
+
+</div>
+
+
+
+
+
+    </main>
+
+    <footer>
+        <p>© 2026 ParkShare. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

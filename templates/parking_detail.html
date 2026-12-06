@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Details - ParkShare</title>
+    <link rel="stylesheet" href="/static/static.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h1>ParkShare</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/parking-page">Find Parking</a>
+                <a href="/provider">List Your Space</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="detail-page">
+
+        
+<div class="detail-card">
+    <span class="section-tag">PARKING DETAILS</span>
+
+    <h2>{{ parking.location }}</h2>
+
+    <div class="detail-info-grid">
+
+        <div class="detail-info-item">
+            <span>Parking ID</span>
+            <h3>#{{ parking.parking_id }}</h3>
+        </div>
+
+        <div class="detail-info-item">
+            <span>Vehicle Type</span>
+            <h3>{{ parking.vehicle_type }}</h3>
+        </div>
+
+        <div class="detail-info-item">
+            <span>Parking Price</span>
+            <h3>₹{{ parking.price }}</h3>
+        </div>
+
+    </div>
+
+    <div class="detail-description">
+        <h3>About This Parking Space</h3>
+        <p>{{ parking.description }}</p>
+    </div>
+    <a href="/booking/{{ parking.parking_id }}" class="book-btn">
+    Book This Parking
+    </a>
+    <a href="/parking-page" class="btn">Back to Parking</a>
+</div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 ParkShare. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

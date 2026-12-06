@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - ParkShare</title>
+    <link rel="stylesheet" href="/static/static.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h1>ParkShare</h1>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/parking-page">Find Parking</a>
+            <a href="/provider">List Your Space</a>
+            <a href="/my-bookings">My Bookings</a>
+        </div>
+    </nav>
+</header>
+
+<main class="my-bookings-page">
+
+    <div class="bookings-heading">
+        <span class="section-tag">CUSTOMER DASHBOARD</span>
+        <h2>My Bookings</h2>
+        {% if message %}
+            <div class="booking-message success">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <p>Track and manage your parking reservations.</p>
+    </div>
+
+    <div class="bookings-container">
+
+        
+        {% for booking in bookings %}
+
+            <div class="booking-item">
+
+                <div class="booking-item-header">
+                    <h3>{{ booking.location }}</h3>
+
+                    {% if booking.status == "Pending" %}
+                        <span class="booking-status pending">Pending</span>
+                    {% elif booking.status == "Accepted" %}
+                        <span class="booking-status accepted">Accepted</span>
+                    {% elif booking.status == "Rejected" %}
+                        <span class="booking-status rejected">Rejected</span>
+                    {% elif booking.status == "Cancelled" %}
+                        <span class="booking-status cancelled">Cancelled</span>
+                    {% endif %}
+                </div>
+
+                <p><strong>Booking ID:</strong> #{{ booking.booking_id }}</p>
+                <p><strong>Parking ID:</strong> {{ booking.parking_id }}</p>
+                <p><strong>Vehicle:</strong> {{ booking.vehicle_type }}</p>
+                <p><strong>Date:</strong> {{ booking.booking_date }}</p>
+                <p><strong>Start Time:</strong> {{ booking.start_time_display }}</p>
+                <p><strong>End Time:</strong> {{ booking.end_time_display }}</p>
+                <p><strong>Duration:</strong> {{ booking.duration }}</p>
+
+                <div class="booking-price">
+                    ₹{{ booking.amount }}
+                </div>
+
+                {% if booking.status == "Pending" %}
+                    <form action="/cancel-booking/{{ booking.booking_id }}" method="post">
+                        <button type="submit" class="cancel-btn">
+                            Cancel Booking
+                        </button>
+                    </form>
+                {% endif %}
+
+            </div>
+
+        {% else %}
+
+            <p class="no-bookings">
+                You have not made any bookings yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 ParkShare. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

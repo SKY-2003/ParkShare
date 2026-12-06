@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provider Dashboard - ParkShare</title>
+    <link rel="stylesheet" href="/static/static.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h1>ParkShare</h1>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/parking-page">Find Parking</a>
+            <a href="/provider">List Your Space</a>
+            <a href="/my-bookings">My Bookings</a>
+        </div>
+    </nav>
+</header>
+
+<main class="my-bookings-page">
+
+    <div class="bookings-heading">
+        <span class="section-tag">PROVIDER DASHBOARD</span>
+        <h2>Booking Requests</h2>
+       
+        <p>Manage bookings received for your parking spaces.</p>
+    </div>
+
+    <div class="bookings-container">
+
+        {% for booking in bookings %}
+
+        <div class="booking-item" id="booking-{{ booking.booking_id }}">
+
+            <div class="booking-item-header">
+                <h3>{{ booking.location }}</h3>
+                <span class="booking-status {{ booking.status|lower }}">
+                    {{ booking.status }}
+                </span>
+            </div>
+
+            <p><strong>Booking ID:</strong> #{{ booking.booking_id }}</p>
+            <p><strong>Customer:</strong> {{ booking.customer_name }}</p>
+            <p><strong>Email:</strong> {{ booking.customer_email }}</p>
+            <p><strong>Vehicle:</strong> {{ booking.vehicle_type }}</p>
+            <p><strong>Date:</strong> {{ booking.booking_date }}</p>
+            <p><strong>Start:</strong> {{ booking.start_time }}</p>
+            <p><strong>End:</strong> {{ booking.end_time }}</p>
+            <p><strong>Duration:</strong> {{ booking.duration }}</p>
+
+            <div class="booking-price">
+                ₹{{ booking.amount }}
+            </div>
+
+            {% if booking.status == "Pending" %}
+
+            <div class="provider-actions">
+
+                <form action="/accept-booking/{{ booking.booking_id }}?provider_id={{ provider_id }}" method="post">
+                    <button type="submit" class="accept-btn">
+                        Accept Booking
+                    </button>
+                </form>
+
+                <form action="/reject-booking/{{ booking.booking_id }}?provider_id={{ provider_id }}" method="post">
+                    <button type="submit" class="reject-btn">
+                        Reject Booking
+                    </button>
+                </form>
+
+            </div>
+
+            {% endif %}
+                
+
+        </div>
+
+        {% else %}
+
+        <p class="no-bookings">
+            No booking requests available yet.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 ParkShare. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

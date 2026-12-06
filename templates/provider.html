@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Your Parking - ParkShare</title>
+    <link rel="stylesheet" href="/static/static.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h1>ParkShare</h1>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/parking-page">Find Parking</a>
+                <a href="/provider">List Your Space</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="provider-page">
+
+        <h2>Share Your Parking Space</h2>
+
+        <p>Enter your parking details and start sharing your space.</p>
+
+        <form action="/provider" method="post">
+
+            <label>Provider ID</label>
+            <input type="number" name="provider_id" required>
+
+            <label>Location</label>
+            <input type="text" name="location" placeholder="Example: Gachibowli, Hyderabad" required>
+
+            <label>Vehicle Type</label>
+            <select name="vehicle_type" required>
+                <option value="">Select Vehicle</option>
+                <option value="Bike">Bike</option>
+                <option value="Car">Car</option>
+                <option value="Both">Both</option>
+            </select>
+
+            <label>Price (₹)</label>
+            <input type="number" name="price" step="0.01" min="0" required>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe your parking space" required></textarea>
+
+            <button type="submit">Submit Parking Space</button>
+
+        </form>
+
+    </main>
+
+    <footer>
+        <p>© 2026 ParkShare. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
